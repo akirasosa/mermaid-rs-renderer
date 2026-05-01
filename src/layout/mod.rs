@@ -50,6 +50,7 @@ use crate::text_metrics;
 use crate::theme::{Theme, adjust_color, parse_color_to_hsl};
 use std::cmp::Ordering;
 use std::collections::{BTreeMap, HashMap, HashSet};
+#[cfg(not(target_arch = "wasm32"))]
 use std::time::Instant;
 
 // Label placement padding (resolved per diagram kind).
@@ -203,6 +204,7 @@ pub fn compute_layout_with_metrics(
     apply_preferred_aspect_ratio_layout(&mut layout, config);
 
     // Final pass: resolve all edge label positions using collision avoidance.
+    #[cfg(not(target_arch = "wasm32"))]
     let label_start = Instant::now();
     label_placement::resolve_all_label_positions(&mut layout, theme, config);
     if matches!(layout.diagram, DiagramData::Sequence(_)) {
